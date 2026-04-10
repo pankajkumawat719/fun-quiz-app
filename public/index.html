@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fun Quiz 😄</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Poppins;
+      }
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      }
+      .card {
+        position: relative;
+        background: white;
+        padding: 25px;
+        width: 90%;
+        max-width: 360px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+      h2 {
+        color: #ff4d6d;
+        margin-bottom: 20px;
+      }
+      .option-btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 12px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+      }
+      .option-btn:hover {
+        transform: scale(1.05);
+      }
+      .yes {
+        background: #ff4d6d;
+        color: white;
+      }
+      .maybe {
+        background: #ffd166;
+      }
+      .no {
+        background: #adb5bd;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+      }
+      .success {
+        display: none;
+        margin-top: 15px;
+        color: green;
+      }
+
+      /* popup */
+      #popup {
+        display: none;
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ff4d6d;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h2 id="question">Hey 😄 ek chhota sa fun quiz try karegi?</h2>
+
+      <div id="content">
+        <button class="option-btn yes" onclick="step1()">Haan 😄</button>
+        <button class="option-btn maybe" onclick="step1()">
+          Dekh te hain 🙂
+        </button>
+      </div>
+
+      <div class="success" id="successMsg">Done 😄 Thanks!</div>
+
+      <div id="popup">ye cheating hai, message likhna padega 😄</div>
+    </div>
+
+    <script>
+      let name = "",
+        a1 = "",
+        a2 = "",
+        a3 = "",
+        a4 = "",
+        a5 = "",
+        a6 = "",
+        a7 = "",
+        a8 = "";
+
+      function change(q, html) {
+        document.getElementById("question").innerText = q;
+        document.getElementById("content").innerHTML = html;
+      }
+
+      function step1() {
+        change(
+          "Naam optional hai 😄",
+          `
+<input id="nameInput" placeholder="Your name"/>
+<button class="option-btn yes" onclick="step2()">Continue</button>
+`,
+        );
+      }
+
+      function step2() {
+        name = document.getElementById("nameInput").value || "Anonymous";
+
+        change(
+          "Free time mile to kya karti ho? 😄",
+          `
+<button onclick="q1('Phone 📱')" class="option-btn yes">Phone 📱</button>
+<button onclick="q1('Music 🎵')" class="option-btn maybe">Music 🎵</button>
+<button onclick="q1('Sleep 😴')" class="option-btn maybe">Sleep 😴</button>
+<button onclick="q1('Overthinking 🤯')" class="option-btn no">Overthinking 🤯</button>
+`,
+        );
+      }
+
+      function q1(ans) {
+        a1 = ans;
+        change(
+          "Agar pura din free mile to? 😄",
+          `
+<button onclick="q2('Sona 😴')" class="option-btn yes">Sona 😴</button>
+<button onclick="q2('Phone 📱')" class="option-btn maybe">Phone 📱</button>
+<button onclick="q2('Bahar 🚶')" class="option-btn maybe">Bahar 🚶</button>
+<button onclick="q2('Productive 😇')" class="option-btn no">Productive 😇</button>
+`,
+        );
+      }
+
+      function q2(ans) {
+        a2 = ans;
+        change(
+          "Overthinking level? 😂",
+          `
+<button onclick="q3('0 😄')" class="option-btn yes">0 😄</button>
+<button onclick="q3('Thoda 🙂')" class="option-btn maybe">Thoda 🙂</button>
+<button onclick="q3('Bohot 🤯')" class="option-btn maybe">Bohot 🤯</button>
+<button onclick="q3('Secret 😂')" class="option-btn no">Secret 😂</button>
+`,
+        );
+      }
+
+      function q3(ans) {
+        a3 = ans;
+        change(
+          "Kabhi random cheez pe smile aayi hai? 😂",
+          `
+<button onclick="q4('Haan 😄')" class="option-btn yes">Haan 😄</button>
+<button onclick="q4('Shayad 🙂')" class="option-btn maybe">Shayad 🙂</button>
+<button onclick="q4('Nahi 🤔')" class="option-btn no">Nahi 🤔</button>
+`,
+        );
+      }
+
+      function q4(ans) {
+        a4 = ans;
+        change(
+          "Aaj ka mood kaunsa hai? 😄",
+          `
+<button onclick="q5('Chill 😎')" class="option-btn yes">Chill 😎</button>
+<button onclick="q5('Lazy 😴')" class="option-btn maybe">Lazy 😴</button>
+<button onclick="q5('Overthinking 🤯')" class="option-btn maybe">Overthinking 🤯</button>
+<button onclick="q5('Random 😂')" class="option-btn no">Random 😂</button>
+`,
+        );
+      }
+
+      function q5(ans) {
+        a5 = ans;
+        change(
+          "Agar koi tumhe notice kare to pata chal jata hai? 👀",
+          `
+<button onclick="q6('Haan 😏')" class="option-btn yes">Haan 😏</button>
+<button onclick="q6('Shayad 🙂')" class="option-btn maybe">Shayad 🙂</button>
+<button onclick="q6('Nahi 🤔')" class="option-btn no">Nahi 🤔</button>
+`,
+        );
+      }
+
+      function q6(ans) {
+        a6 = ans;
+        change(
+          "Weekend ka best plan kya hota hai? 😄",
+          `
+<button onclick="q7('Ghar 😄')" class="option-btn yes">Ghar 😄</button>
+<button onclick="q7('Bahar 🚶')" class="option-btn maybe">Bahar 🚶</button>
+<button onclick="q7('Friends 😎')" class="option-btn maybe">Friends 😎</button>
+<button onclick="q7('Sleep 😴')" class="option-btn no">Sleep 😴</button>
+`,
+        );
+      }
+
+      function q7(ans) {
+        a7 = ans;
+        change(
+          "Kabhi notice kiya hum same time pe mil jaate hain? 🤔",
+          `
+<button onclick="lastStep('Haan 😄')" class="option-btn yes">Haan 😄</button>
+<button onclick="lastStep('Shayad 🙂')" class="option-btn maybe">Shayad 🙂</button>
+<button onclick="lastStep('Nahi 🤔')" class="option-btn no">Nahi 🤔</button>
+`,
+        );
+      }
+
+      function lastStep(ans) {
+        a8 = ans;
+        change(
+          "Kuch kehna chahogi? 😊",
+          `
+<input id="msgInput" placeholder="Type here..."/>
+<button onclick="send()" class="option-btn yes">Submit 💌</button>
+`,
+        );
+      }
+
+      async function send() {
+        const msg = document.getElementById("msgInput").value.trim();
+
+        if (!msg) {
+          const popup = document.getElementById("popup");
+          popup.style.display = "block";
+          setTimeout(() => {
+            popup.style.display = "none";
+          }, 1000);
+          return;
+        }
+
+        await fetch("/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            answer: {
+              q1: a1,
+              q2: a2,
+              q3: a3,
+              q4: a4,
+              q5: a5,
+              q6: a6,
+              q7: a7,
+              q8: a8,
+            },
+            message: msg,
+          }),
+        });
+
+        document.getElementById("successMsg").style.display = "block";
+        document.getElementById("content").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
